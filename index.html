@@ -88,23 +88,35 @@
     margin-bottom: 8px;
   }
   label .tooltip-icon {
-    margin-left: 8px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #649cffdb;
-    cursor: pointer;
     position: relative;
+    cursor: pointer;
+    color: #649cffdb;
+    font-weight: 700;
+    margin-left: 8px;
     user-select:none;
   }
-  label .tooltip-icon a {
-    color: #649cffdb;
-    text-decoration: none;
-    font-weight: 700;
-    cursor: pointer;
+  label .tooltip-icon .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    width: 200px;
+    background-color: #2864f7ee;
+    color: #e6f0ffcc;
+    text-align: center;
+    border-radius: 8px;
+    padding: 6px 10px;
+    position: absolute;
+    z-index: 1500;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: opacity 0.25s ease;
+    pointer-events: none;
   }
-  label .tooltip-icon a:hover {
-    color: #88b9f9;
-    text-decoration: underline;
+  label .tooltip-icon:hover .tooltip-text,
+  label .tooltip-icon:focus-within .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
   }
   input[type="number"], input[type="date"], select, input[type="range"], textarea {
     width: 100%;
@@ -232,7 +244,10 @@
   <div class="input-group">
     <label for="market">
       Symbol (Stock/Index)
-      <span class="tooltip-icon" tabindex="0" data-message="Select NSE stock/index like NIFTY, BANKNIFTY, RELIANCE">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Select NSE stock or index, such as NIFTY or BANKNIFTY">
+        ⓘ
+        <span class="tooltip-text">Select an NSE stock or index like NIFTY, BANKNIFTY, RELIANCE</span>
+      </span>
     </label>
     <select id="market" name="market" required>
       <option value="ALL">All</option>
@@ -251,8 +266,9 @@
   <div class="input-group">
     <label for="spot">
       Market Price (₹)
-      <span class="tooltip-icon" tabindex="0">
-        <a href="#explanation" title="Scroll down to see where to find values">ⓘ Scroll down to know more</a>
+      <span class="tooltip-icon" tabindex="0" aria-label="Scroll down to see where to find values">
+        ⓘ
+        <span class="tooltip-text"><a href="#explanation" style="color:#aaddff; text-decoration: underline;">Scroll down to know more</a></span>
       </span>
     </label>
     <input type="number" id="spot" name="spot" value="25423.6" step="0.01" required />
@@ -261,7 +277,9 @@
   <div class="input-group">
     <label for="strike">
       Strike Price (₹)
-      <span class="tooltip-icon" tabindex="0" data-message="Option strike price">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Enter the option strike price">ⓘ
+        <span class="tooltip-text">Enter the option strike price</span>
+      </span>
     </label>
     <input type="number" id="strike" name="strike" value="25400" step="0.01" required />
   </div>
@@ -269,7 +287,10 @@
   <div class="input-group">
     <label for="transactionDate">
       Trade Date
-      <span class="tooltip-icon" tabindex="0" data-message="Date of your trade">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Date of your trade">
+        ⓘ
+        <span class="tooltip-text">Select the date of your trade</span>
+      </span>
     </label>
     <input type="date" id="transactionDate" name="transactionDate" required />
   </div>
@@ -277,7 +298,10 @@
   <div class="input-group">
     <label for="expiryDate">
       Expiry Date
-      <span class="tooltip-icon" tabindex="0" data-message="Option expiry date">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Option expiry date">
+        ⓘ
+        <span class="tooltip-text">Select option expiry date</span>
+      </span>
     </label>
     <input type="date" id="expiryDate" name="expiryDate" required />
   </div>
@@ -285,8 +309,9 @@
   <div class="input-group">
     <label for="rateOfInterest">
       Interest Rate (%)
-      <span class="tooltip-icon" tabindex="0">
-        <a href="#explanation" title="Scroll down to see where to find values">ⓘ Scroll down to know more</a>
+      <span class="tooltip-icon" tabindex="0" aria-label="Scroll down to see where to find values">
+        ⓘ
+        <span class="tooltip-text"><a href="#explanation" style="color:#aaddff; text-decoration: underline;">Scroll down to know more</a></span>
       </span>
     </label>
     <input type="range" id="rateOfInterest" min="0.01" max="15" step="0.01" value="6.5" />
@@ -297,8 +322,9 @@
   <div class="input-group">
     <label for="impliedVolatility">
       Implied Volatility (%)
-      <span class="tooltip-icon" tabindex="0">
-        <a href="#explanation" title="Scroll down to see where to find values">ⓘ Scroll down to know more</a>
+      <span class="tooltip-icon" tabindex="0" aria-label="Scroll down to see where to find values">
+        ⓘ
+        <span class="tooltip-text"> <a href="#explanation" style="color:#aaddff; text-decoration: underline;">Scroll down to know more</a></span>
       </span>
     </label>
     <input type="range" id="impliedVolatility" min="0.01" max="200" step="0.01" value="22" />
@@ -309,7 +335,10 @@
   <div class="input-group">
     <label for="historicVolatility">
       Historic Volatility (%)
-      <span class="tooltip-icon" tabindex="0" data-message="Historical price volatility, optional">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Historical price volatility, optional">
+        ⓘ
+        <span class="tooltip-text">Historical price volatility, optional</span>
+      </span>
     </label>
     <input type="number" id="historicVolatility" name="historicVolatility" step="0.01" placeholder="Optional" />
   </div>
@@ -317,7 +346,10 @@
   <div class="input-group">
     <label for="optionType">
       Option Type
-      <span class="tooltip-icon" tabindex="0" data-message="Choose 'Call' if bullish, 'Put' if bearish">ⓘ</span>
+      <span class="tooltip-icon" tabindex="0" aria-label="Choose 'Call' if bullish, 'Put' if bearish">
+        ⓘ
+        <span class="tooltip-text">Choose 'Call' if bullish, 'Put' if bearish</span>
+      </span>
     </label>
     <select id="optionType" name="optionType" required>
       <option value="call" selected>Call</option>
@@ -403,7 +435,8 @@
 </section>
 
 <footer>
-  Created by Prem Kumar | <a href="mailto:appu17032003@gmail.com">appu17032003@gmail.com</a>
+  Created by Prem Kumar | <a href="mailto:appu17032003@gmail.com">appu17032003@gmail.com</a> |  
+  <a href="https://premkumar1703.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
 </footer>
 
 <script>
@@ -525,7 +558,10 @@
   })();
 </script>
 
-
+<footer>
+  Created by Prem Kumar | <a href="mailto:appu17032003@gmail.com">appu17032003@gmail.com</a> |  
+  <a href="https://premkumar1703.netlify.app/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+</footer>
 
 </body>
 </html>
